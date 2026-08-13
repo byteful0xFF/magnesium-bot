@@ -278,6 +278,6 @@ async def help_cmd(ctx):
 @bot.event
 async def on_ready():
     print(f"✅ Logged in as {bot.user} (ID: {bot.user.id})")
-    await bot.change_presence(activity=discord.Game(name="Big scary"))
+    await bot.change_presence(activity=discord.Game(name="Magnesium"))
 
 bot.run(BOT_TOKEN)

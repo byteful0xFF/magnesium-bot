@@ -281,6 +281,8 @@ async def spamstop(ctx):
 @bot.slash_command(name="explosion", description="💥 BOOM!", **EVERYWHERE)
 async def explosion(ctx):
     await ctx.respond("💥" * random.randint(15, 40))
+
+@bot.slash_command(name="raid", description="Spam invite link :3", **EVERYWHERE)
 async def raid(ctx):
     await ctx.respond("# " + ("GET RAIDED BY MAGNESIUM https://discord.gg/ztChh5MXVN JOIN NOW " * 50))
 

@@ -80,7 +80,7 @@ async def run_code(ctx, code: str) -> list[str]:
                 if times_match:
                     times = int(times_match.group(1))
                     args_raw = args_raw[:times_match.start()].strip()
-                    max_times = 20 if is_owner(ctx) else 10
+                    max_times = 100 if is_owner(ctx) else 10
                     times = min(times, max_times)
                 text = resolve_string(args_raw)
                 for _ in range(times):
@@ -396,6 +396,15 @@ async def slots(ctx):
     else:                                  outcome = "💸 No match. Better luck next time!"
     await ctx.respond(f"[ {' | '.join(reels)} ]\n{outcome}")
 
+@bot.slash_command(name="gradeslots", description="Pull the GRADE slot machine!", **EVERYWHERE)
+async def gradeslots(ctx):
+    symbols = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-", "F+", "F", "F-"]
+    reels = [random.choice(symbols) for _ in range(3)]
+    if reels[0] == reels[1] == reels[2]:  outcome = "🎉 **JACKPOT!!!**"
+    elif len(set(reels)) < 3:             outcome = "✨ **Two of a kind!**"
+    else:                                  outcome = "💸 No match. Better luck next time!"
+    await ctx.respond(f"[ {' | '.join(reels)} ]\n{outcome}")
+
 @bot.slash_command(name="joke", description="Tell a random joke.", **EVERYWHERE)
 async def joke(ctx):
     jokes = [
@@ -436,17 +445,8 @@ async def fact(ctx):
 
 @bot.slash_command(name="think", description="🤔 Hmm...", **EVERYWHERE)
 @option("topic", description="What to think about")
-async def think(ctx, topic: str):
-    thoughts = [
-        f"🤔 What if **{topic}** was actually just a simulation?",
-        f"🧠 I've been thinking about **{topic}** and honestly... same.",
-        f"💭 **{topic}**... the philosophers were right all along.",
-        f"🌀 If **{topic}** didn't exist, would we even exist?",
-        f"😔 **{topic}** keeps me up at night.",
-        f"✨ **{topic}** understood the assignment.",
-        f"🔬 Scientists HATE **{topic}**. Find out why.",
-    ]
-    await ctx.respond(random.choice(thoughts))
+async def think(ctx, topic: str): thoughts = [ f"🤔 What if **{topic}** was actually just a simulation?", f"🧠 I've been thinking about **{topic}** and honestly... same.", f"💭 **{topic}**... the philosophers were right all along.", f"🌀 If **{topic}** didn't exist, would we even exist?", f"😔 **{topic}** keeps me up at night.", f"✨ **{topic}** understood the assignment.", f"🔬 Scientists HATE **{topic}**. Find out why.", f"🧐 Have you ever really thought about **{topic}**?", f"👁️ I don't trust **{topic}** anymore.", f"📚 According to absolutely nobody, **{topic}** is important.", f"🗿 **{topic}** has been real quiet since I asked this question.", f"💀 Imagine explaining **{topic}** to someone from 500 years ago.", f"🌎 Somewhere out there, someone is thinking about **{topic}** right now.", f"🧩 **{topic}** is just one giant puzzle and I'm missing the instructions.", f"🚨 Breaking news: **{topic}** has been caught being **{topic}**.", f"🧪 I conducted a scientific experiment involving **{topic}**. Results: concerning.", f"📡 I'm receiving strange signals from **{topic}**.", f"🔮 I predict that **{topic}** will somehow become relevant later.", f"🌌 In another universe, **{topic}** probably makes perfect sense.", f"⏳ What if **{topic}** existed before time itself?", f"🎭 Maybe **{topic}** is just pretending to be **{topic}**.", f"🧠 My brain has officially added **{topic}** to the list of things it refuses to understand.", f"💭 **{topic}**... we need to talk.", f"👀 Not gonna lie, **{topic}** is looking kinda suspicious.", f"📈 The **{topic}** economy is absolutely booming.", f"📉 Unfortunately, the **{topic}** market has crashed.", f"⚠️ I have several questions about **{topic}**.", f"🧍 Imagine being **{topic}**. Couldn't be me.", f"🌚 **{topic}** knows what it did.", f"☠️ **{topic}** was a mistake. A beautiful mistake.", f"🛸 Aliens probably have an opinion about **{topic}**.", f"🎲 Statistically speaking, **{topic}** was inevitable.", f"💻 I asked my computer about **{topic}**. It refused to answer.", f"🤖 Even artificial intelligence doesn't understand **{topic}**.", f"🧃 **{topic}** has the same energy as drinking orange juice after brushing your teeth.", f"🗣️ Nobody talks about the REAL problem with **{topic}**.", f"📢 IMPORTANT: **{topic}**.", f"🧙 The ancient prophecy mentioned **{topic}**.", f"🏃 I would explain **{topic}**, but I need to run first.", f"🎯 **{topic}** wasn't on my bingo card today.", f"🧯 Somebody needs to put out the **{topic}** situation.", f"🧠 Day 47 of pretending I understand **{topic}**.", f"🌳 If **{topic}** were a tree, would it still be **{topic}**?", f"🥸 What if **{topic}** has secretly been watching us this whole time?", f"🔊 **{topic}** really said 'trust me bro.'", f"🫥 I thought about **{topic}** for five seconds and immediately regretted it.", f"🎩 Ladies and gentlemen, I present to you: **{topic}**.", f"💡 I just had a genius idea involving **{topic}**. Never mind.", f"🧊 **{topic}** is simultaneously the problem and the solution.", f"🌠 One day, humanity will understand **{topic}**. Probably.", f"🕵️ I've been investigating **{topic}**. The evidence is not looking good.", ] await ctx.respond(random.choice(thoughts))
+
 
 @bot.slash_command(name="poll", description="Create a quick yes/no poll.", **EVERYWHERE)
 @option("question", description="What's the poll question?")
@@ -458,9 +458,58 @@ async def poll(ctx, question: str):
     await m.add_reaction("✅")
     await m.add_reaction("❌")
 
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Text fun
 # ─────────────────────────────────────────────────────────────────────────────
+
+@bot.slash_command(name="carbondevistuff", description="yo this is SO true", **EVERYWHERE)
+async def mock(ctx):
+    await ctx.respond("carbondev is so tuff")
+
+@bot.slash_command(name="carbondev", description="the owner", **EVERYWHERE)
+async def mock(ctx):
+    await ctx.respond("carbondev")
+
+@bot.slash_command(name="yoylecakejistuff", description="yo this is SO true", **EVERYWHERE)
+async def mock(ctx):
+    await ctx.respond("yoylecakej is so tuff")
+
+@bot.slash_command(name="yoylecakej", description="yoylecakej", **EVERYWHERE)
+async def mock(ctx):
+    await ctx.respond("YoyleCakeJ")
+    
+@bot.slash_command(name="applebeans", description="abble", **EVERYWHERE)
+async def mock(ctx):
+    await ctx.respond("Apple beans!")
+
+@bot.slash_command(name="bottlesofmilk", description="99 bottles of milk on the wall!")
+async def milk(ctx, num: int):
+    if num < 1:
+        await ctx.send("you need at least 1 bottle of milk!")
+        return
+
+    lines = []
+
+    while num > 1:
+        current = "bottle" if num == 1 else "bottles"
+        next_num = num - 1
+        next_word = "bottle" if next_num == 1 else "bottles"
+
+        lines.append(
+            f"{num} {current} of milk on the wall, "
+            f"{num} {current} of milk! "
+            f"Take one down, pass it around, "
+            f"{next_num} {next_word} of milk on the wall!"
+        )
+
+        num -= 1
+
+    # final bottle
+    lines.append("1 bottle of milk on the wall, 1 bottle of milk!")
+
+    await ctx.respond("\n".join(lines))
 
 @bot.slash_command(name="reverse", description="Reverse some text.", **EVERYWHERE)
 @option("text", description="Text to reverse")
